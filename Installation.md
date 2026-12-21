@@ -10,15 +10,18 @@
 
 ## 다운로드 앱
 
-[Releases](https://github.com/Taeksu0710/zoomtrans/releases)에서
-`zoomtrans-버전-macos26-arm64.zip`을 다운로드하고 압축을 푼 뒤
-`zoomtrans.app`을 `/Applications`로 옮깁니다. Python과 Xcode는 필요하지 않습니다.
-
-체크섬은 릴리스의 `SHA256SUMS.txt`와 다음 명령의 결과를 비교합니다.
+[ZoomTrans 0.3.0 Preview 1](https://github.com/Taeksu0710/zoomtrans/releases/tag/v0.3.0-preview.1)에서
+[Mac용 ZIP](https://github.com/Taeksu0710/zoomtrans/releases/download/v0.3.0-preview.1/zoomtrans-0.3.0-preview.1-macos26-arm64.zip)과
+[SHA256SUMS.txt](https://github.com/Taeksu0710/zoomtrans/releases/download/v0.3.0-preview.1/SHA256SUMS.txt)를 같은 폴더에 받습니다.
+터미널에서 해당 폴더로 이동한 뒤 다음 명령으로 다운로드를 확인합니다.
 
 ```sh
-shasum -a 256 zoomtrans-0.1.0-preview.1-macos26-arm64.zip
+shasum -a 256 -c SHA256SUMS.txt
 ```
+
+`zoomtrans-0.3.0-preview.1-macos26-arm64.zip: OK`가 표시되면 ZIP을 풀고 `zoomtrans.app`을
+`/Applications`로 옮깁니다. Python과 Xcode는 필요하지 않습니다.
+검사에 실패하면 앱을 실행하지 말고 같은 버전의 두 파일을 다시 받으세요.
 
 ### macOS 첫 실행
 
@@ -61,7 +64,10 @@ ollama list
 ollama pull gemma4:12b
 ```
 
-기본 연결은 로컬 Ollama 서버입니다. 시작 준비 창에 연결 오류가 나오면 Ollama가
+앱의 설치 상태 확인, 번역, 요약은 `http://127.0.0.1:11434`에만 연결합니다.
+`OLLAMA_HOST`와 환경 변수의 프록시 설정을 사용하지 않으며 HTTP 리디렉션을 따르지 않습니다.
+터미널에서 다른 서버를 사용 중이라면 이 Mac의 기본 포트에도 모델을 준비하세요.
+로컬 처리를 위해 다운로드한 모델을 사용하세요. 시작 준비 창에 연결 오류가 나오면 Ollama가
 실행 중인지 확인하고 **다시 확인**을 선택하세요. 서버·모델을 자동 설치하거나
 원격 서버로 우회하지 않습니다. Ollama 설치 버전이 모델을 지원해야 합니다.
 
@@ -83,11 +89,17 @@ ollama pull gemma4:12b
 준비 완료 후 앱은 Whisper를 오프라인 캐시에서 읽습니다. 기본 모델을 바꾸면 해당
 모델의 준비가 별도로 필요합니다. 앱에는 AI 모델 가중치를 포함하지 않습니다.
 
+## 0.3.0 Preview로 업데이트
+
+이전 앱에서 회의를 종료하고 저장이 완료된 다음 앱을 교체하세요. 기존 설정과 회의록은 그대로 사용할 수 있습니다. 메뉴 막대, 미니 자막, 북마크, 용어 사전 및 중간 요약을 위한 추가 설치는 필요하지 않습니다.
+
 ## 저장 위치와 개인정보
 
 다운로드 앱: `~/Library/Application Support/ZoomTrans/logs`.
 소스 실행: 프로젝트의 `logs/`. `--log-dir`로 변경할 수 있습니다.
 
+프로젝트 사전은 `~/Library/Application Support/ZoomTrans/glossary.json`에 저장합니다.
+중요 발화와 개인 메모는 회의록 옆의 `_bookmarks.json` 파일에 저장합니다. 파일을 공유할 때 포함 여부를 확인하세요.
 원문·번역·선택한 요약이 로컬 파일에 저장됩니다. 회의 오디오는 파일로 녹음하지 않습니다.
 회의록 옆의 진단 JSONL에는 처리 시간과 모델 등의 정보만 기록합니다. 앱은 회의 내용을
 외부 분석 서비스로 보내지 않습니다. 초기 모델 다운로드와 사용자가 여는 설치 안내는
